@@ -337,17 +337,19 @@ function paint(){
   requestAnimationFrame(loop);
 })(size()||0);
 addEventListener('resize',size);
-const go=n=>{clearInterval(timer);target=Math.round(target)+n};
+const go=n=>{target=Math.round(target)+n;auto()};
 $('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
-// walks on its own until the visitor touches it
-if(!calm){timer=setInterval(()=>{if(!document.hidden&&!hero.matches(':hover,:focus-within'))target=Math.round(target)+1},4800)}
+// moves to the next piece every 10 seconds; using the arrows or dragging restarts the count
+const EVERY=10000;
+function auto(){clearInterval(timer);if(!calm)timer=setInterval(()=>{if(!document.hidden&&!down&&!hero.querySelector(':focus-visible'))target=Math.round(target)+1},EVERY)}
 let down=false,sx,st0,moved;
-line.addEventListener('pointerdown',e=>{if(e.target.closest('a'))return;clearInterval(timer);down=true;moved=0;sx=e.clientX;st0=target;line.setPointerCapture(e.pointerId);line.classList.add('drag')});
+line.addEventListener('pointerdown',e=>{if(e.target.closest('a'))return;down=true;moved=0;sx=e.clientX;st0=target;line.setPointerCapture(e.pointerId);line.classList.add('drag')});
 line.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));target=st0-dx/Math.max(160,W*.2)});
-const up=e=>{if(!down)return;down=false;line.classList.remove('drag');
+const up=e=>{if(!down)return;down=false;line.classList.remove('drag');auto();
   if(moved<6){const r=line.getBoundingClientRect(),x=e.clientX-r.left;if(x>W*T.x[0]+base*.4&&x>W*T.x[1]+base*.38)target=Math.round(st0)+1;else target=Math.round(st0)}
   else{let g=target-st0;target=Math.round(st0)+(Math.abs(g)>.15?Math.sign(g)*Math.max(1,Math.round(Math.abs(g))):0)}};
 line.addEventListener('pointerup',up);line.addEventListener('pointercancel',up);
+auto();
 })();
 </script>
 </body>
