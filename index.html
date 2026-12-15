@@ -104,6 +104,7 @@ h2{font-size:clamp(34px,4.4vw,68px);color:var(--palm)}
 .fur{background:var(--palm);color:#e5f1ee;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(32px,6vw,110px)}
 .fur h2{grid-column:1/-1;color:#fff}
 .sum{font:300 clamp(64px,10.6vw,176px)/.9 var(--disp);letter-spacing:-.055em;color:var(--glass);white-space:nowrap;align-self:end}
+.sum span{font:400 .46em/1 var(--body);vertical-align:.62em;margin-right:.12em}
 .cap{margin-top:20px;max-width:30em;font-size:18px;color:#fff}
 .fur .copy p+p{margin-top:16px}
 .fur .copy a:not(.pill){color:#fff;text-decoration:underline;text-underline-offset:4px}
@@ -235,7 +236,7 @@ footer{background:var(--deep);color:#d7e8e4;padding:clamp(56px,6vw,88px) var(--g
 
   <section class="fur">
     <h2>Isla Sól: the kinis with FURpose</h2>
-    <div><div class="sum">₱7,954.70</div><p class="cap">Donated as of September 25 to help dogs get neutered on Camotes Island, thanks to all the support.</p></div>
+    <div><div class="sum"><span>₱</span>7,954.70</div><p class="cap">Donated as of September 25 to help dogs get neutered on Camotes Island, thanks to all the support.</p></div>
     <div class="copy">
       <p>With every Isla Sól purchase, you’re not just buying a bikini, you’re part of something bigger.</p>
       <p>A portion of every sale goes to support a non-profit organization in the Philippines, the <a href="https://www.instagram.com/camotesaspinproject">@camotesaspinproject</a>. That means you’re helping fund animal rescue efforts and environmental projects that protect the islands we love.</p>
@@ -277,6 +278,7 @@ footer{background:var(--deep);color:#d7e8e4;padding:clamp(56px,6vw,88px) var(--g
 </footer>
 
 <script>
+(()=>{
 const $=id=>document.getElementById(id),UP='https://saltykinis.com/wp-content/uploads/',SHOP='https://saltykinis.com/product/';
 // name, price, product slug, photo, second photo
 const P={
@@ -346,6 +348,7 @@ const up=e=>{if(!down)return;down=false;line.classList.remove('drag');
   if(moved<6){const r=line.getBoundingClientRect(),x=e.clientX-r.left;if(x>W*T.x[0]+base*.4&&x>W*T.x[1]+base*.38)target=Math.round(st0)+1;else target=Math.round(st0)}
   else{let g=target-st0;target=Math.round(st0)+(Math.abs(g)>.15?Math.sign(g)*Math.max(1,Math.round(Math.abs(g))):0)}};
 line.addEventListener('pointerup',up);line.addEventListener('pointercancel',up);
+})();
 </script>
 </body>
 </html>
