@@ -339,8 +339,8 @@ function paint(){
 addEventListener('resize',size);
 const go=n=>{target=Math.round(target)+n;auto()};
 $('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
-// moves to the next piece every 10 seconds; using the arrows or dragging restarts the count
-const EVERY=10000;
+// moves to the next piece every 5 seconds; using the arrows or dragging restarts the count
+const EVERY=5000;
 function auto(){clearInterval(timer);if(!calm)timer=setInterval(()=>{if(!document.hidden&&!down&&!hero.querySelector(':focus-visible'))target=Math.round(target)+1},EVERY)}
 let down=false,sx,st0,moved;
 line.addEventListener('pointerdown',e=>{if(e.target.closest('a'))return;down=true;moved=0;sx=e.clientX;st0=target;line.setPointerCapture(e.pointerId);line.classList.add('drag')});
